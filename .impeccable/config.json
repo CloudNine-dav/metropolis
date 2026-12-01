@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-30T23:58:59.598Z",
+        "reason": "Claude: false positive. index.html is the Vite source and gets its stylesheet via src/main.js, so the scan reads every role at 16px. The rendered page (detect http://localhost:4173/) and the built dist/index.html, which has the CSS inlined, report no flat-type-hierarchy. Display type is 2.75–8.75rem and body is 1.0625rem."
+      }
+    ]
+  }
+}

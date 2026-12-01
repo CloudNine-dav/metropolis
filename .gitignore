@@ -1,0 +1,4 @@
+node_modules
+dist
+# Original 1080p sources are large; `npm run videos:fetch` downloads them again.
+assets-src/videos/

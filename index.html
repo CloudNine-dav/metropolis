@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <!-- This file is the Vite source and needs `npm run dev`. Opened with a double click
+       (file://), it hands over to the self-contained build in dist/. -->
+  <!--file-redirect--><script>if (location.protocol === 'file:') location.replace('dist/index.html');</script><!--/file-redirect-->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metropolis · Moda, arquitetura e cultura em cinco cidades</title>
+  <meta name="description" content="Tóquio, Londres, Valência, Austin e o México pela moda de rua, pela arquitetura, pelos parques e pela música ao vivo.">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="videos/posters/hero.webp" fetchpriority="high">
+  <script>
+    document.documentElement.classList.add('js');
+    // Fail-safe: if the main module never runs, show the content anyway.
+    setTimeout(function () { document.documentElement.classList.add('is-ready'); }, 3500);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#morar">Pular para o conteúdo</a>
+
+  <header class="site-header" data-header>
+    <a class="logo" href="#top" aria-label="Metropolis, voltar ao topo">Metropolis</a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#morar">Morar</a>
+      <a href="#arquitetura">Arquitetura</a>
+      <a href="#moda">Moda</a>
+      <a href="#cultura">Cultura</a>
+      <a href="#musica">Música</a>
+    </nav>
+    <div class="header-actions">
+      <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false">
+        <svg class="motion-toggle__icon" viewBox="0 0 16 16" aria-hidden="true">
+          <g class="i-pause"><rect x="3.5" y="2.5" width="3" height="11"/><rect x="9.5" y="2.5" width="3" height="11"/></g>
+          <path class="i-play" d="M4 2.2v11.6L13.5 8z"/>
+        </svg>
+        <span data-motion-label>Pausar vídeos</span>
+      </button>
+      <button class="menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" data-menu hidden>
+    <nav aria-label="Seções">
+      <a href="#morar">Morar no alto</a>
+      <a href="#arquitetura">Arquitetura</a>
+      <a href="#moda">Moda de rua</a>
+      <a href="#cultura">Cultura</a>
+      <a href="#musica">Música ao vivo em Austin</a>
+    </nav>
+    <button class="menu__close" type="button" data-menu-close>Fechar</button>
+  </div>
+
+  <main>
+    <!-- 1. ABERTURA: Ponte Rainbow, Tóquio -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__media" data-hero-media>
+        <!-- Desktop gets the 1080p encode; phones skip it and take the lighter 720p one. -->
+        <video class="v" data-eager muted playsinline loop preload="auto" poster="videos/posters/hero.webp" aria-hidden="true">
+          <source src="videos/hero.mp4" type="video/mp4" media="(min-width: 901px)">
+          <source src="videos/hero-m.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero__veil" aria-hidden="true"></div>
+      <div class="hero__shade" data-hero-shade aria-hidden="true"></div>
+      <div class="hero__content" data-hero-content>
+        <div class="hero__meta">
+          <p class="hero__sub" data-hero-sub>Moda, arquitetura e cultura em cinco cidades</p>
+          <a class="hero__cue" href="#morar" data-hero-cue><span>Role</span><i aria-hidden="true"></i></a>
+          <p class="hero__place" data-hero-place>Ponte Rainbow, baía de Tóquio</p>
+        </div>
+        <h1 class="hero__title" id="hero-title" data-fit data-hero-title><span class="fit">Metropolis</span></h1>
+      </div>
+    </section>
+
+    <!-- 2. MORAR NO ALTO: México -->
+    <section class="sec landscape" id="morar" aria-labelledby="landscape-title">
+      <div class="wrap grid">
+        <h2 class="display landscape__title" id="landscape-title" data-split>Morar no alto</h2>
+        <p class="body landscape__intro" data-fade>Oito em cada dez latino-americanos moram em cidades, uma das proporções mais altas do mundo. No México, bairros como Santa Fe, na Cidade do México, e Puerta de Hierro, na região de Guadalajara, juntam torres de apartamentos, escritórios e shoppings no mesmo terreno.</p>
+
+        <figure class="landscape__a">
+          <div class="frame" style="--ar:16/9" data-wipe="up">
+            <div class="frame__media" data-parallax>
+              <video class="v" muted playsinline loop preload="none" aria-hidden="true"
+                data-src="videos/landscape-aerial.mp4" data-src-m="videos/landscape-aerial-m.mp4"
+                data-poster="videos/posters/landscape-aerial.webp" data-poster-m="videos/posters/landscape-aerial-m.webp"></video>
+            </div>
+          </div>
+          <figcaption class="cap">Distrito de torres no México, visto de drone.</figcaption>
+        </figure>
+      </div>
+
+      <figure class="strip" data-strip>
+        <div class="frame strip__frame" data-strip-frame>
+          <div class="frame__media strip__media" data-strip-media>
+            <video class="v" muted playsinline loop preload="none" aria-hidden="true"
+              data-src="videos/landscape-panorama.mp4" data-src-m="videos/landscape-panorama-m.mp4"
+              data-poster="videos/posters/landscape-panorama.webp" data-poster-m="videos/posters/landscape-panorama-m.webp"></video>
+          </div>
+        </div>
+        <figcaption class="cap wrap">Torres de apartamentos e escritórios ao lado de uma loja de departamento.</figcaption>
+      </figure>
+
+      <div class="wrap grid">
+        <p class="lead landscape__quote" data-split>Em 1950, só Tóquio e Nova York passavam de 10 milhões de habitantes. Hoje, mais de 30 cidades estão acima dessa marca.</p>
+      </div>
+    </section>
+
+    <!-- 3. ARQUITETURA: Londres -->
+    <section class="sec verticality" id="arquitetura" aria-labelledby="vert-title">
+      <div class="wrap">
+        <h2 class="display vert__title" id="vert-title" data-vert-title><span>Arquitetura</span></h2>
+        <div class="grid vert__head">
+          <p class="body vert__text" data-fade>A City, o centro financeiro de Londres, ocupa só 2,9 km² e por isso cresce para cima. O 30 St Mary Axe, apelidado de Gherkin, foi aberto em 2004 com projeto de Norman Foster: tem 180 metros, a forma arredondada diminui o vento na calçada e poços de luz em espiral levam ventilação natural até o meio de cada andar.</p>
+        </div>
+        <div class="grid vert__cols">
+          <figure class="vert__col vert__col--a" data-depth="-90">
+            <div class="frame" style="--ar:2/3" data-wipe="up">
+              <div class="frame__media" data-parallax>
+                <video class="v" muted playsinline loop preload="none" aria-hidden="true"
+                  data-src="videos/vertical-monolith.mp4" data-src-m="videos/vertical-monolith-m.mp4"
+                  data-poster="videos/posters/vertical-monolith.webp" data-poster-m="videos/posters/vertical-monolith-m.webp"></video>
+              </div>
+            </div>
+          </figure>
+          <figure class="vert__col vert__col--b" data-depth="150">
+            <div class="frame" style="--ar:2/3" data-wipe="up">
+              <div class="frame__media" data-parallax>
+                <video class="v" muted playsinline loop preload="none" aria-hidden="true"
+                  data-src="videos/vertical-canopy.mp4" data-src-m="videos/vertical-canopy-m.mp4"
+                  data-poster="videos/posters/vertical-canopy.webp" data-poster-m="videos/posters/vertical-canopy-m.webp"></video>
+              </div>
+            </div>
+          </figure>
+          <figure class="vert__col vert__col--c" data-depth="40">
+            <div class="frame" style="--ar:2/3" data-wipe="up">
+              <div class="frame__media" data-parallax>
+                <video class="v" muted playsinline loop preload="none" aria-hidden="true"
+                  data-src="videos/vertical-lattice.mp4" data-src-m="videos/vertical-lattice-m.mp4"
+                  data-poster="videos/posters/vertical-lattice.webp" data-poster-m="videos/posters/vertical-lattice-m.webp"></video>
+              </div>
+            </div>
+            <figcaption class="cap">30 St Mary Axe, o Gherkin, na City de Londres.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MODA DE RUA: Tóquio e Londres -->
+    <section class="movement" id="moda" aria-labelledby="move-title" data-movement>
+      <div class="movement__pin" data-move-pin>
+        <p class="movement__word" aria-hidden="true" data-move-word>Moda</p>
+        <div class="movement__track" data-move-track>
+          <div class="m-intro">
+            <h2 class="display m-intro__title" id="move-title" data-split>Moda de rua</h2>
+            <p class="body" data-fade>Em Tóquio, Harajuku, a duas estações de Shinjuku, virou referência mundial de estilo de rua nos anos 1990, e a revista FRUiTS fotografou quem passava por lá durante 20 anos. Em Shibuya, o shopping 109, aberto em 1979, foi o endereço da moda gyaru.</p>
+            <p class="m-intro__hint" data-move-hint>Role mais rápido e os vídeos aceleram junto.</p>
+          </div>
+
+          <figure class="m-item m-item--a">
+            <div class="frame" style="--ar:16/9" data-wipe="left">
+              <div class="frame__media">
+                <video class="v" muted playsinline loop preload="none" aria-hidden="true" data-speed
+                  data-src="videos/movement-columns.mp4" data-src-m="videos/movement-columns-m.mp4"
+                  data-poster="videos/posters/movement-columns.webp" data-poster-m="videos/posters/movement-columns-m.webp"></video>
+              </div>
+            </div>
+            <figcaption class="cap">Pedestres na City de Londres.</figcaption>
+          </figure>
+
+          <figure class="m-item m-item--b">
+            <div class="frame" style="--ar:4/5" data-wipe="left">
+              <div class="frame__media">
+                <video class="v" muted playsinline loop preload="none" aria-hidden="true" data-speed
+                  data-src="videos/movement-subway.mp4" data-src-m="videos/movement-subway-m.mp4"
+                  data-poster="videos/posters/movement-subway.webp" data-poster-m="videos/posters/movement-subway-m.webp"></video>
+              </div>
+            </div>
+            <figcaption class="cap">Metrô de Tóquio.</figcaption>
+          </figure>
+
+          <p class="lead m-fragment" data-split>Em Londres, a Savile Row faz ternos sob medida desde o século 19. A poucas quadras dali, a Carnaby Street vestiu os mods dos anos 1960.</p>
+
+          <figure class="m-item m-item--c">
+            <div class="frame" style="--ar:16/9" data-wipe="left">
+              <div class="frame__media">
+                <video class="v" muted playsinline loop preload="none" aria-hidden="true" data-speed
+                  data-src="videos/movement-crossing.mp4" data-src-m="videos/movement-crossing-m.mp4"
+                  data-poster="videos/posters/movement-crossing.webp" data-poster-m="videos/posters/movement-crossing-m.webp"></video>
+              </div>
+            </div>
+          </figure>
+
+          <figure class="m-item m-item--d">
+            <div class="frame" style="--ar:1/1" data-wipe="left">
+              <div class="frame__media">
+                <video class="v" muted playsinline loop preload="none" aria-hidden="true" data-speed
+                  data-src="videos/movement-shibuya.mp4" data-src-m="videos/movement-shibuya-m.mp4"
+                  data-poster="videos/posters/movement-shibuya.webp" data-poster-m="videos/posters/movement-shibuya-m.webp"></video>
+              </div>
+            </div>
+            <figcaption class="cap">Cruzamento de Shibuya, em Tóquio: milhares de pessoas atravessam a cada sinal verde.</figcaption>
+          </figure>
+        </div>
+        <div class="movement__progress" aria-hidden="true"><i data-move-progress></i></div>
+      </div>
+    </section>
+
+    <!-- 5. CULTURA: Valência, Austin -->
+    <section class="sec perspectives" id="cultura" aria-labelledby="persp-title">
+      <div class="wrap grid">
+        <h2 class="display persp__title" id="persp-title" data-split>Cultura</h2>
+        <p class="body persp__intro" data-fade>Depois da enchente de 1957, Valência desviou o rio Turia para fora da cidade e transformou o leito seco em um parque público de 9 km. No fim dele fica a Cidade das Artes e das Ciências, projetada em grande parte por Santiago Calatrava, com ópera, museu de ciências, planetário e o maior aquário da Europa.</p>
+      </div>
+
+      <div class="wrap grid gallery">
+        <figure class="plate plate--1">
+          <div class="frame" style="--ar:16/9" data-wipe="right">
+            <div class="frame__media" data-parallax>
+              <video class="v" muted playsinline loop preload="none" aria-hidden="true"
+                data-src="videos/perspective-valencia.mp4" data-src-m="videos/perspective-valencia-m.mp4"
+                data-poster="videos/posters/perspective-valencia.webp" data-poster-m="videos/posters/perspective-valencia-m.webp"></video>
+            </div>
+          </div>
+          <figcaption class="cap">Cidade das Artes e das Ciências, em Valência, inaugurada por etapas entre 1998 e 2009.</figcaption>
+        </figure>
+
+        <figure class="plate plate--2">
+          <div class="frame" style="--ar:4/5" data-wipe="up">
+            <div class="frame__media" data-parallax>
+              <picture>
+                <source type="image/avif" srcset="images/still-twist-640.avif 640w, images/still-twist-1080.avif 1080w" sizes="(max-width: 900px) 60vw, 26vw">
+                <img src="images/still-twist-1080.webp" srcset="images/still-twist-640.webp 640w, images/still-twist-1080.webp 1080w" sizes="(max-width: 900px) 60vw, 26vw"
+                  width="864" height="1080" loading="lazy" decoding="async" alt="Torre residencial branca cujos andares giram um pouco à medida que ela sobe, entre prédios de escritórios de vidro.">
+              </picture>
+            </div>
+          </div>
+          <figcaption class="cap">Torre residencial no distrito de torres do México.</figcaption>
+        </figure>
+
+        <figure class="plate plate--3">
+          <div class="frame" style="--ar:2/1" data-wipe="left">
+            <div class="frame__media" data-parallax>
+              <picture>
+                <source type="image/avif" srcset="images/still-diagrid-800.avif 800w, images/still-diagrid-1600.avif 1600w" sizes="(max-width: 900px) 100vw, 50vw">
+                <img src="images/still-diagrid-1600.webp" srcset="images/still-diagrid-800.webp 800w, images/still-diagrid-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw"
+                  width="1600" height="800" loading="lazy" decoding="async" alt="Pilares brancos e diagonais que se cruzam na base de uma torre de escritórios de vidro.">
+              </picture>
+            </div>
+          </div>
+          <figcaption class="cap">Pilares de aço na City de Londres.</figcaption>
+        </figure>
+
+        <figure class="plate plate--4">
+          <div class="frame" style="--ar:3/4" data-wipe="up">
+            <div class="frame__media" data-parallax>
+              <video class="v" muted playsinline loop preload="none" aria-hidden="true"
+                data-src="videos/perspective-dusk.mp4" data-src-m="videos/perspective-dusk-m.mp4"
+                data-poster="videos/posters/perspective-dusk.webp" data-poster-m="videos/posters/perspective-dusk-m.webp"></video>
+            </div>
+          </div>
+        </figure>
+
+        <figure class="plate plate--5">
+          <div class="frame" style="--ar:3/2" data-wipe="right">
+            <div class="frame__media" data-parallax>
+              <picture>
+                <source type="image/avif" srcset="images/still-corner-800.avif 800w, images/still-corner-1400.avif 1400w" sizes="(max-width: 900px) 100vw, 42vw">
+                <img src="images/still-corner-1400.webp" srcset="images/still-corner-800.webp 800w, images/still-corner-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 42vw"
+                  width="1400" height="933" loading="lazy" decoding="async" alt="Vista de baixo de uma esquina da Congress Avenue, em Austin: torres de vidro, um semáforo e a placa da rua contra o céu nublado.">
+              </picture>
+            </div>
+          </div>
+          <figcaption class="cap">Congress Avenue, em Austin, que liga o Capitólio do Texas ao rio Colorado.</figcaption>
+        </figure>
+
+        <figure class="plate plate--6">
+          <div class="frame" style="--ar:1/1" data-wipe="up">
+            <div class="frame__media" data-parallax>
+              <picture>
+                <source type="image/avif" srcset="images/still-night-towers-640.avif 640w, images/still-night-towers-1080.avif 1080w" sizes="(max-width: 900px) 80vw, 36vw">
+                <img src="images/still-night-towers-1080.webp" srcset="images/still-night-towers-640.webp 640w, images/still-night-towers-1080.webp 1080w" sizes="(max-width: 900px) 80vw, 36vw"
+                  width="1080" height="1080" loading="lazy" decoding="async" alt="Torres residenciais à noite, com algumas janelas acesas; a mais alta tem o contorno marcado por uma linha fina de luz.">
+              </picture>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6. MÚSICA AO VIVO: Austin -->
+    <section class="closing" id="musica" aria-labelledby="night-title" data-closing>
+      <div class="closing__frame" data-closing-frame>
+        <div class="closing__media" data-closing-media>
+          <video class="v" muted playsinline loop preload="none" aria-hidden="true"
+            data-src="videos/night.mp4" data-src-m="videos/night-m.mp4"
+            data-poster="videos/posters/night.webp" data-poster-m="videos/posters/night-m.webp"></video>
+        </div>
+        <div class="closing__veil" aria-hidden="true"></div>
+      </div>
+      <h2 class="closing__title" id="night-title">
+        <span class="cl-line cl-line--1"><span data-cl-line>Música</span></span>
+        <span class="cl-line cl-line--2"><span data-cl-line>ao vivo</span></span>
+        <span class="cl-line cl-line--3"><span data-cl-line>em Austin</span></span>
+      </h2>
+      <p class="closing__note" data-closing-note>Austin, no Texas, se apresenta desde 1991 como a capital mundial da música ao vivo. Todo mês de março, o festival SXSW, criado em 1987, ocupa o centro da cidade com shows, estreias de cinema e palestras de tecnologia.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="grid foot">
+      <p class="foot__about">Metropolis apresenta Tóquio, Londres, Valência, Austin e um distrito de torres no México pelo que cada lugar tem de próprio: moda, arquitetura e cultura.</p>
+      <div class="foot__credits">
+        <dl class="foot__people">
+          <div>
+            <dt>Feito por</dt>
+            <dd><a href="https://github.com/CloudNine-dav" rel="me noopener">CloudNine</a></dd>
+          </div>
+          <div>
+            <dt>Equipe</dt>
+            <dd>
+              <a href="https://github.com/Nuvrix-Group" rel="noopener">Nuvrix Group</a>
+              <ul class="foot__crew" aria-label="Membros da Nuvrix Group">
+                <li><a href="https://github.com/CloudNine-dav" rel="noopener">CloudNine</a></li>
+                <li><a href="https://github.com/gkaaue085-ctrl" rel="noopener">gkaaue</a></li>
+                <li><a href="https://github.com/gusttzvo" rel="noopener">gusttzvo</a></li>
+                <li><a href="https://github.com/joaoguilhermesampaio07-png" rel="noopener">NEIRJO</a></li>
+                <li><a href="https://github.com/valdecizz" rel="noopener">valdecizz</a></li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+        <p>Vídeos do <a href="https://mixkit.co/free-stock-video/" rel="noopener">Mixkit</a>, sob a Mixkit Stock Video Free License.</p>
+        <p>Tipografia Archivo, da Omnibus-Type, sob a SIL Open Font License.</p>
+      </div>
+      <a class="foot__top" href="#top" data-to-top>Voltar ao topo</a>
+    </div>
+    <p class="foot__mark" data-fit aria-hidden="true"><span class="fit">Metropolis</span></p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
